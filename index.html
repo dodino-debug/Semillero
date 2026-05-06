@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Agrícola</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="Css/styles.css">
+    <link rel="icon" href="img/logo_semillero.jpeg" type="image/png">
+</head>
+
+<body class="p-6">
+
+<main class="max-w-6xl mx-auto">
+
+<header class="mb-10">
+    <h1 class="text-3xl font-bold text-white">Sistema de Riego Automatico</h1>
+
+    <!-- Imagen -->
+    <img src="img/logo_semillero.jpeg" alt="Logo" class="w-12 h-12 object-contain rounded-full shadow-lg">
+</header>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+    <!-- SENSOR 1 -->
+    <section class="sensor-card">
+        <h2>Tratamiento 1</h2>
+        <p id="id-1">---</p>
+        <div id="radial-1"></div>
+        <div id="linea-1"></div>
+        <span id="estado-1"></span>
+    </section>
+
+    <!-- SENSOR 2 -->
+    <section class="sensor-card">
+        <h2>Tratamiento 2</h2>
+        <p id="id-2">---</p>
+        <div id="radial-2"></div>
+        <div id="linea-2"></div>
+        <span id="estado-2"></span>
+    </section>
+
+    <!-- SENSOR 3 -->
+    <section class="sensor-card">
+        <h2>Tratamiento 3</h2>
+        <p id="id-3">---</p>
+        <div id="radial-3"></div>
+        <div id="linea-3"></div>
+        <span id="estado-3"></span>
+    </section>
+
+</div>
+
+</main>
+
+<script>
+// =======================
+// CONFIGURACIÓN GRÁFICOS
+// =======================
+
+function crearGraficos(id) {
+    return {
+        radial: new ApexCharts(document.querySelector(`#radial-${id}`), {
+            chart: { type: 'radialBar' },
+            series: [0],
+            colors: ['#00ffcc'],
+            labels: ['Humedad']
+        }),
+        linea: new ApexCharts(document.querySelector(`#linea-${id}`), {
+            chart: { type: 'line' },
+            series: [{ data: [] }]
+        })
+    };
+}
+
+const sensores = {
+    1: crearGraficos(1),
+    2: crearGraficos(2),
+    3: crearGraficos(3)
+};
+
+Object.values(sensores).forEach(s => {
+    s.radial.render();
+    s.linea.render();
+});
+
+// =======================
+// LÓGICA DE COLORES
+// =======================
+
+function obtenerColor(valor) {
+    if (valor < 30) return { color: '#ff4d4d', estado: '🔴 Seco' };
+    if (valor < 70) return { color: '#00ff88', estado: '🟢 Óptimo' };
+    return { color: '#3399ff', estado: '🔵 Exceso' };
+}
+
+// =======================
+// ACTUALIZACIÓN
+// =======================
+
+async function actualizarSensor(id) {
+    try {
+        const actual = await fetch(`http://localhost:3000/api/humedad/${id}`).then(r => r.json());
+        const historial = await fetch(`http://localhost:3000/api/humedad/historial/${id}`).then(r => r.json());
+
+        const info = obtenerColor(actual.valor);
+
+        // Actualizar gráfico radial con color dinámico
+        sensores[id].radial.updateOptions({
+            colors: [info.color]
+        });
+
+        sensores[id].radial.updateSeries([actual.valor]);
+        sensores[id].linea.updateSeries([{ data: historial }]);
+
+        document.getElementById(`id-${id}`).innerText = `Sensor #${actual.sensor_id} - ${actual.valor}%`;
+        document.getElementById(`estado-${id}`).innerText = info.estado;
+
+    } catch (e) {
+        console.error("Error sensor", id, e);
+    }
+}
+
+function actualizarTodo() {
+    [1,2,3].forEach(actualizarSensor);
+}
+
+actualizarTodo();
+setInterval(actualizarTodo, 5000);
+
+</script>
+
+</body>
+</html>
