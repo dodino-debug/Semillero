@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sistema de Riego IoT</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- ApexCharts -->
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+
+    <!-- Fuente -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header>
+        <h1>
+            <i class="fa-solid fa-seedling"></i>
+            Monitoreo de Precisión
+        </h1>
+
+        <div class="subtitle">
+            Sistema Inteligente de Riego Automatizado
+        </div>
+    </header>
+    <section class="hero">
+
+        <div class="hero-left">
+
+            <div class="badge">
+                <i class="fa-solid fa-circle"></i>
+                SISTEMA ONLINE
+            </div>
+
+            <h2>
+                Agricultura Inteligente
+            </h2>
+
+            <p>
+                Monitoreo avanzado y automatización
+                de riego en tiempo real.
+            </p>
+
+        </div>
+
+        <div class="hero-right">
+
+            <div class="hero-status">
+
+                <span>
+                    <i class="fa-solid fa-droplet"></i>
+                    Humedad estable
+                </span>
+
+                <span>
+                    <i class="fa-solid fa-wifi"></i>
+                    Firebase conectado
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- TARJETAS -->
+    <div class="grid">
+
+        <div class="card card-temp">
+            <div class="card-icon">
+                <i class="fa-solid fa-temperature-half"></i>
+            </div>
+
+            <div class="card-info">
+                <h3>Temperatura</h3>
+
+                <div class="value" id="temp">
+                    --<span class="unit">°C</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card card-hum">
+            <div class="card-icon">
+                <i class="fa-solid fa-droplet"></i>
+            </div>
+
+            <div class="card-info">
+                <h3>Humedad Aire</h3>
+
+                <div class="value" id="hum">
+                    --<span class="unit">%</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card card-suelo1">
+            <div class="card-icon">
+                <i class="fa-solid fa-faucet-drip"></i>
+            </div>
+
+            <div class="card-info">
+                <h3>Sensor Suelo #1</h3>
+
+                <div class="value" id="suelo1">
+                    --<span class="unit">raw</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card card-suelo2">
+            <div class="card-icon">
+                <i class="fa-solid fa-faucet-drip"></i>
+            </div>
+
+            <div class="card-info">
+                <h3>Sensor Suelo #2</h3>
+
+                <div class="value" id="suelo2">
+                    --<span class="unit">raw</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FOOTER DASHBOARD -->
+    <div class="dashboard-footer">
+
+        <!-- PANEL BOMBA -->
+        <div class="control-panel">
+
+            <h3>
+                <i class="fa-solid fa-gears"></i>
+                Control de Bomba
+            </h3>
+
+            <div class="status-bomba">
+                Estado:
+                <span id="bomba-txt" class="offline">
+                    APAGADA
+                </span>
+            </div>
+
+            <button id="btn-bomba" class="btn btn-on">
+                INTERRUPTOR
+            </button>
+
+            <div class="mini-status">
+
+            <div class="status-item">
+                <span class="dot"></span>
+                Sensores activos
+            </div>
+
+            <div class="status-item">
+                <span class="dot"></span>
+                Sistema estable
+            </div>
+
+            <div class="status-item">
+                <span class="dot"></span>
+                Riego automático
+            </div>
+
+        </div>
+        </div>
+
+        <!-- PANEL GRAFICA -->
+        <div class="chart-panel">
+
+            <h3>
+                <i class="fa-solid fa-chart-line"></i>
+                Historial de Humedad del Suelo
+            </h3>
+
+            <div id="chart"></div>
+
+        </div>
+
+    </div>
+
+    <script type="module" src="js/script.js"></script>
+
+</body>
+</html>
